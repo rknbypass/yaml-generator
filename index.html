@@ -1,66 +1,160 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proxy to YAML Converter</title>
-    <!--<link rel="icon" href="https://rdf1337.xyz/favicon.ico" type="image/x-icon">-->
-    <!--<link rel="stylesheet" type="text/css" href="https://rdf1337.xyz/assets/css/cursor.css">-->
+    <title>VLESS / Hysteria2 to YAML Converter | RDF1337</title>
+    <link rel="icon" href="https://rdf1337.xyz/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
+    <!-- Фоновые слои -->
+    <div class="bg-grid"></div>
+    <div class="ambient-glow ambient-glow-top"></div>
+    <div class="ambient-glow ambient-glow-bottom"></div>
+    <div class="cursor-spotlight" id="spotlight"></div>
 
-    <div class="container">
+    <!-- Кнопка возврата в Tools -->
+    <a href="https://rdf1337.xyz/tools/" aria-label="Назад в Tools" class="btn-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        <span>Tools</span>
+    </a>
 
-            <h1>VLESS / Hysteria2 to YAML Converter</h1>
+    <!-- Основной контейнер -->
+    <main class="container">
+        <header class="page-header">
+            <div class="header-badge">~/yaml-generator</div>
+            <h1 class="page-title">
+                <span class="rdf-gradient-text">Proxy to YAML Converter</span>
+            </h1>
+            <p class="page-subtitle">
+                Генерация готовой конфигурации Mihomo / Clash Meta из ключей VLESS (REALITY) и Hysteria2.
+            </p>
+        </header>
 
-        <div class="input-section">
-            <label for="proxy-input">Ключ VLESS или Hysteria2 (URI):</label>
+        <!-- Секция ввода -->
+        <section class="glass-panel input-section" data-glow-card>
+            <div class="section-header">
+                <label for="proxy-input" class="field-label">Ключ VLESS или Hysteria2 (URI)</label>
+                <span class="protocol-hint">vless:// • hysteria2://</span>
+            </div>
+
             <div class="input-group">
-                <input type="text" id="proxy-input" placeholder="vless://... или hysteria2://...">
-                <button id="paste-button" class="button action-button" data-target-id="proxy-input"
-                    data-original-html='<span class="button-icon-group"><span class="material-symbols-outlined">content_paste</span> Вставить</span>'
-                    onclick="pasteFromClipboard(this)">
-                    <span class="button-icon-group">
-                        <span class="material-symbols-outlined">content_paste</span>
-                        Вставить
-                    </span>
-                </button>
-                <button id="generate-button" class="button primary-button" onclick="handleGenerate()">
-                    <span class="button-icon-group">
-                        <span class="material-symbols-outlined">code</span>
-                        Сгенерировать YAML
-                    </span>
-                </button>
+                <div class="input-wrapper">
+                    <input
+                        type="text"
+                        id="proxy-input"
+                        placeholder="vless://... или hysteria2://..."
+                        autocomplete="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                    >
+                    <button
+                        type="button"
+                        id="clear-input-button"
+                        class="clear-input-btn"
+                        aria-label="Очистить поле"
+                        title="Очистить"
+                        onclick="clearInput()"
+                    >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="input-buttons">
+                    <button
+                        type="button"
+                        id="paste-button"
+                        class="button action-button"
+                        data-target-id="proxy-input"
+                        onclick="pasteFromClipboard(this)"
+                    >
+                        <span class="button-icon-group">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                            </svg>
+                            <span>Вставить</span>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="generate-button"
+                        class="button primary-button"
+                        onclick="handleGenerate()"
+                    >
+                        <span class="button-icon-group">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                            <span>Сгенерировать YAML</span>
+                        </span>
+                    </button>
+                </div>
             </div>
-            <div id="error-output"></div>
-        </div>
 
-        <div class="output-section">
-            <label id="yaml-output-label" for="yaml-output" style="display: none; margin-bottom: 8px;">Результат YAML:</label>
-            <textarea id="yaml-output" readonly></textarea>
+            <div id="error-output" role="alert"></div>
+        </section>
 
-            <div class="output-actions">
-                <button id="copy-yaml-button" class="button action-button"
-                    data-original-html='<span class="button-icon-group"><span class="material-symbols-outlined">content_copy</span> Копировать</span>'
-                    onclick="copyToClipboard(document.getElementById('yaml-output').value, this)">
-                    <span class="button-icon-group">
-                        <span class="material-symbols-outlined">content_copy</span>
-                        Копировать YAML
-                    </span>
-                </button>
-                <button id="download-yaml-button" class="button primary-button" onclick="downloadYaml()">
-                    <span class="button-icon-group">
-                        <span class="material-symbols-outlined">download</span>
-                        Скачать (.yaml)
-                    </span>
-                </button>
+        <!-- Секция вывода YAML -->
+        <section id="output-section" class="glass-panel output-section" data-glow-card style="display: none;">
+            <div class="output-header">
+                <div class="output-title-group">
+                    <label id="yaml-output-label" for="yaml-output" class="field-label">Результат YAML</label>
+                    <span id="detected-protocol-badge" class="protocol-badge">—</span>
+                </div>
+
+                <div class="output-actions">
+                    <button
+                        type="button"
+                        id="copy-yaml-button"
+                        class="button action-button"
+                        onclick="copyToClipboard(document.getElementById('yaml-output').value, this)"
+                    >
+                        <span class="button-icon-group">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>Копировать YAML</span>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="download-yaml-button"
+                        class="button primary-button"
+                        onclick="downloadYaml()"
+                    >
+                        <span class="button-icon-group">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Скачать (.yaml)</span>
+                        </span>
+                    </button>
+                </div>
             </div>
-        </div>
 
-    </div>
+            <textarea id="yaml-output" readonly spellcheck="false"></textarea>
+        </section>
+    </main>
+
     <script src="assets/js/script.js"></script>
 </body>
+
 </html>
